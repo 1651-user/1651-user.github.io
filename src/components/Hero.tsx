@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Download } from "lucide-react";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
@@ -104,6 +104,16 @@ const Hero = () => {
             onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
           >
             Get In Touch
+          </Button>
+          <Button
+            variant="outline"
+            size="lg"
+            asChild
+          >
+            <a href="/pdfs/sravya_resume.pdf" target="_blank" rel="noopener noreferrer">
+              <Download className="w-4 h-4 mr-2" />
+              Download Resume
+            </a>
           </Button>
         </div>
       </div>

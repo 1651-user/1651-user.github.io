@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Mail, Github, Linkedin } from "lucide-react";
+import { Mail, Github, Linkedin, Download } from "lucide-react";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -74,6 +74,12 @@ const Contact = () => {
               <a href="mailto:sravyaisukapatla@gmail.com">
                 <Mail className="w-5 h-5" />
                 Send Email
+              </a>
+            </Button>
+            <Button variant="secondary" size="lg" asChild>
+              <a href="/pdfs/sravya_resume.pdf" target="_blank" rel="noopener noreferrer">
+                <Download className="w-5 h-5 mr-2" />
+                Download Resume
               </a>
             </Button>
           </div>
