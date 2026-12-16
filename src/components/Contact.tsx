@@ -1,110 +1,136 @@
-import { Button } from "@/components/ui/button";
-import { Mail, Github, Linkedin, Download } from "lucide-react";
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { Mail, Linkedin, Github, Download, ArrowRight } from "lucide-react";
 
 const Contact = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  useEffect(() => {
-    // Set initial visibility
-    if (titleRef.current) {
-      gsap.set(titleRef.current, { opacity: 1 });
-    }
-    if (contentRef.current) {
-      gsap.set(contentRef.current.children, { opacity: 1 });
-    }
+  const containerVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.8, ease: [0.25, 0.1, 0.25, 1] },
+    },
+  };
 
-    const ctx = gsap.context(() => {
-      // Animate title
-      gsap.from(titleRef.current, {
-        scrollTrigger: {
-          trigger: titleRef.current,
-          start: "top 90%",
-          scrub: false,
-          once: true,
-        },
-        y: 50,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-      });
+  const iconVariants = {
+    hidden: { opacity: 0, scale: 0.5 },
+    visible: (i: number) => ({
+      opacity: 1,
+      scale: 1,
+      transition: {
+        duration: 0.5,
+        delay: 0.3 + i * 0.1,
+        ease: [0.25, 0.1, 0.25, 1],
+      },
+    }),
+  };
 
-      // Animate content with stagger
-      const children = contentRef.current?.children;
-      if (children) {
-        gsap.from(children, {
-          scrollTrigger: {
-            trigger: contentRef.current,
-            start: "top 85%",
-            scrub: false,
-            once: true,
-          },
-          y: 30,
-          opacity: 0,
-          duration: 0.6,
-          stagger: 0.15,
-          ease: "power2.out",
-        });
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  const contactMethods = [
+    {
+      name: "Email",
+      icon: Mail,
+      href: "mailto:sravyaisukapatla@gmail.com",
+      description: "Send me an email",
+      color: "from-primary/20 to-primary/5",
+    },
+    {
+      name: "LinkedIn",
+      icon: Linkedin,
+      href: "https://www.linkedin.com/in/sravya-isukapatla-07776329b",
+      description: "Connect with me",
+      color: "from-primary/15 to-primary/5",
+    },
+    {
+      name: "GitHub",
+      icon: Github,
+      href: "https://github.com/1651-user",
+      description: "View my code",
+      color: "from-primary/10 to-primary/5",
+    },
+    {
+      name: "Resume",
+      icon: Download,
+      href: "/pdfs/sravya_resume.pdf",
+      description: "Download my resume",
+      color: "from-primary/10 to-primary/5",
+    },
+  ];
 
   return (
-    <section ref={sectionRef} id="contact" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
-        <h2 ref={titleRef} className="text-4xl md:text-5xl font-bold text-center mb-12 text-white">
-          Let's Connect
-        </h2>
-        <div ref={contentRef} className="max-w-2xl mx-auto text-center">
-          <p className="text-lg text-muted-foreground mb-8">
-            I'm always interested in hearing about new projects and opportunities.
-            Whether you have a question or just want to say hi, feel free to reach out!
-          </p>
+    <motion.section
+      ref={ref}
+      id="contact"
+      variants={containerVariants}
+      initial="hidden"
+      animate={isInView ? "visible" : "hidden"}
+      className="py-20 bg-background"
+    >
+      <div className="page-container">
+        <div className="glass-card p-6 md:p-8">
+          <div className="flex flex-col items-center text-center space-y-8">
+            <div className="space-y-3">
+              <h2 className="text-2xl font-bold text-white">Get in Touch.</h2>
+              <p className="text-muted-foreground max-w-md mx-auto">
+                Have a question or want to collaborate? I'd love to hear from you.
+              </p>
+            </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <Button variant="hero" size="lg" asChild>
-              <a href="mailto:sravyaisukapatla@gmail.com">
-                <Mail className="w-5 h-5" />
-                Send Email
-              </a>
-            </Button>
-            <Button variant="secondary" size="lg" asChild>
-              <a href="/pdfs/sravya_resume.pdf" target="_blank" rel="noopener noreferrer">
-                <Download className="w-5 h-5 mr-2" />
-                Download Resume
-              </a>
-            </Button>
-          </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 w-full max-w-3xl">
+              {contactMethods.map((method, index) => (
+                <motion.div
+                  key={method.name}
+                  custom={index}
+                  variants={iconVariants}
+                  whileHover={{ y: -4, scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <a
+                    href={method.href}
+                    target={method.name !== "Email" ? "_blank" : undefined}
+                    rel={method.name !== "Email" ? "noopener noreferrer" : undefined}
+                    className={`group relative flex flex-col items-center gap-3 p-6 rounded-2xl bg-gradient-to-br ${method.color} border border-primary/10 hover:border-primary/30 transition-all duration-300`}
+                  >
+                    <div className="relative">
+                      <div className="absolute inset-0 bg-primary/20 rounded-full blur-xl group-hover:blur-2xl transition-all duration-300"></div>
+                      <div className="relative w-14 h-14 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                        <method.icon className="w-6 h-6 text-primary" />
+                      </div>
+                    </div>
+                    <div className="space-y-1">
+                      <p className="font-semibold text-foreground">{method.name}</p>
+                      <p className="text-xs text-muted-foreground">{method.description}</p>
+                    </div>
+                    <ArrowRight className="absolute top-4 right-4 w-4 h-4 text-primary/0 group-hover:text-primary/60 translate-x-[-4px] group-hover:translate-x-0 transition-all duration-300" />
+                  </a>
+                </motion.div>
+              ))}
+            </div>
 
-          <div className="flex justify-center gap-6">
-            <a
-              href="https://github.com/1651-user"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-12 h-12 rounded-full bg-card shadow-card hover:shadow-elegant flex items-center justify-center transition-smooth hover:scale-110"
-            >
-              <Github className="w-6 h-6 text-foreground" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/sravya-isukapatla-07776329b"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-12 h-12 rounded-full bg-card shadow-card hover:shadow-elegant flex items-center justify-center transition-smooth hover:scale-110"
-            >
-              <Linkedin className="w-6 h-6 text-foreground" />
-            </a>
+            <div className="flex items-center gap-2 pt-4">
+              {[...Array(3)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="w-1.5 h-1.5 rounded-full bg-primary/30"
+                  animate={{
+                    scale: [1, 1.3, 1],
+                    opacity: [0.3, 0.7, 0.3],
+                  }}
+                  transition={{
+                    duration: 2,
+                    delay: i * 0.3,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 

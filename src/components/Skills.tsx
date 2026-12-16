@@ -1,116 +1,246 @@
-import { Code2, Palette, Shield, Database, Brain, Gamepad2 } from "lucide-react";
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
+import { Grid3X3, ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
-gsap.registerPlugin(ScrollTrigger);
+interface TechItem {
+  name: string;
+  logo: string;
+}
 
-const skills = [
+interface TechCategory {
+  category: string;
+  subcategories?: {
+    name: string;
+    items: TechItem[];
+  }[];
+  items?: TechItem[];
+}
+
+const techCategories: TechCategory[] = [
   {
-    icon: Code2,
-    title: "Frontend Development",
-    description: "React, HTML5, CSS3, JavaScript, Flutter",
+    category: "Frontend Development",
+    subcategories: [
+      {
+        name: "Languages",
+        items: [
+          { name: "JavaScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
+          { name: "TypeScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
+          { name: "HTML5", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
+          { name: "CSS3", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
+        ]
+      },
+      {
+        name: "Frameworks",
+        items: [
+          { name: "React", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
+          { name: "Next.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-line.svg" },
+          { name: "Tailwind CSS", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
+          { name: "Framer Motion", logo: "https://cdn.worldvectorlogo.com/logos/framer-motion.svg" },
+        ]
+      }
+    ]
   },
   {
-    icon: Database,
-    title: "Backend & Databases",
-    description: "Node.js, MongoDB, Firebase, REST APIs",
+    category: "Backend & Tools",
+    subcategories: [
+      {
+        name: "Backend",
+        items: [
+          { name: "Node.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-plain.svg" },
+          { name: "Firebase", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" },
+          { name: "MongoDB", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" },
+          { name: "Git", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
+          { name: "GitHub", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
+        ]
+      }
+    ]
   },
   {
-    icon: Palette,
-    title: "UI/UX Design",
-    description: "Figma, Responsive Design, User-Centric Interfaces",
+    category: "AI/ML & Data",
+    items: [
+      { name: "Python", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
+      { name: "PyTorch", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" },
+      { name: "TensorFlow", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" },
+      { name: "Pandas", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" },
+      { name: "NumPy", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" },
+    ]
   },
   {
-    icon: Brain,
-    title: "AI/ML & Data",
-    description: "Python, TensorFlow, PyTorch, Plotly, Data Visualization",
-  },
-  {
-    icon: Shield,
-    title: "Cybersecurity",
-    description: "Kali Linux, Pentesting, Network Security, UAV Protocols",
-  },
-  {
-    icon: Gamepad2,
-    title: "Game Development",
-    description: "Unity, C#, C++, Game Physics, OOP",
-  },
+    category: "Other",
+    items: [
+      { name: "Flutter", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" },
+      { name: "Dart", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" },
+      { name: "Unity", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg" },
+      { name: "Kali Linux", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kali/kali-original.svg" },
+    ]
+  }
 ];
 
+const allTechItems: TechItem[] = techCategories.flatMap(category =>
+  category.subcategories
+    ? category.subcategories.flatMap(sub => sub.items)
+    : category.items || []
+);
+
+const TechItem = ({ tech, showName = false }: { tech: TechItem; showName?: boolean }) => {
+  return (
+    <div className={`flex ${showName ? 'flex-col' : ''} items-center justify-center ${showName ? 'p-4' : 'mx-6'} group`}>
+      <div className={`relative ${showName ? 'w-16 h-16' : 'w-12 h-12'} transition-all duration-300 group-hover:scale-110 opacity-70 hover:opacity-100`}>
+        <img
+          src={tech.logo}
+          alt={`${tech.name} logo`}
+          className="w-full h-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
+        />
+      </div>
+      {showName && (
+        <span className="text-xs font-medium text-muted-foreground text-center mt-2 whitespace-nowrap">
+          {tech.name}
+        </span>
+      )}
+    </div>
+  );
+};
+
 const Skills = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const cardsRef = useRef<HTMLDivElement>(null);
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [showAll, setShowAll] = useState(false);
 
-  useEffect(() => {
-    // Set initial visibility
-    const cards = cardsRef.current?.children;
-    if (cards) {
-      gsap.set(cards, { opacity: 1 });
-    }
-    if (titleRef.current) {
-      gsap.set(titleRef.current, { opacity: 1 });
-    }
+  const containerVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.8 },
+    },
+  };
 
-    const ctx = gsap.context(() => {
-      // Animate title
-      gsap.from(titleRef.current, {
-        scrollTrigger: {
-          trigger: titleRef.current,
-          start: "top 90%",
-          scrub: false,
-          once: true,
-        },
-        y: 50,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-      });
-
-      // Animate skill cards
-      if (cards) {
-        gsap.from(cards, {
-          scrollTrigger: {
-            trigger: cardsRef.current,
-            start: "top 85%",
-            scrub: false,
-            once: true,
-          },
-          y: 50,
-          opacity: 0,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: "power3.out",
-        });
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
+  const duplicatedTechStack = [...allTechItems, ...allTechItems];
 
   return (
-    <section ref={sectionRef} id="skills" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
-        <h2 ref={titleRef} className="text-4xl md:text-5xl font-bold text-center mb-12 text-white">
-          Skills & Expertise
-        </h2>
-        <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {skills.map((skill, index) => (
-            <div
-              key={index}
-              className="group bg-card rounded-xl p-6 shadow-card hover:shadow-elegant transition-smooth hover:-translate-y-2 border border-border"
-            >
-              <div className="w-12 h-12 rounded bg-transparent border-2 border-primary flex items-center justify-center mb-4 group-hover:bg-primary transition-smooth">
-                <skill.icon className="w-6 h-6 text-primary group-hover:text-primary-foreground transition-smooth" />
+    <section ref={ref} id="skills" className="py-20 bg-background">
+      <div className="page-container">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+          className="space-y-8"
+        >
+          <div className="flex flex-col items-center justify-center space-y-4 text-center">
+            <h2 className="text-2xl font-bold text-white">Tech Stack.</h2>
+            <p className="text-muted-foreground max-w-md mx-auto">
+              Technologies and tools I work with to build innovative solutions.
+            </p>
+          </div>
+
+          {!showAll ? (
+            <>
+              <div className="relative w-full overflow-hidden py-8">
+                <div className="absolute left-0 top-0 z-10 h-full w-32 bg-gradient-to-r from-background via-background/80 to-transparent" />
+                <div className="absolute right-0 top-0 z-10 h-full w-32 bg-gradient-to-l from-background via-background/80 to-transparent" />
+
+                <motion.div
+                  className="flex items-center"
+                  animate={{
+                    x: [0, "-50%"],
+                  }}
+                  transition={{
+                    x: {
+                      repeat: Infinity,
+                      repeatType: "loop",
+                      duration: 45,
+                      ease: "linear",
+                    },
+                  }}
+                >
+                  {duplicatedTechStack.map((tech, index) => (
+                    <TechItem key={`${tech.name}-${index}`} tech={tech} />
+                  ))}
+                </motion.div>
               </div>
-              <h3 className="text-xl font-semibold mb-2 text-foreground font-mono">
-                <span className="text-primary">&gt;</span> {skill.title}
-              </h3>
-              <p className="text-muted-foreground">{skill.description}</p>
-            </div>
-          ))}
-        </div>
+
+              <div className="flex justify-center">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={() => setShowAll(true)}
+                  className="h-10 w-10"
+                  title="Show all technologies"
+                >
+                  <Grid3X3 className="h-4 w-4" />
+                </Button>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="max-w-6xl mx-auto py-8 space-y-12">
+                {techCategories.map((category, categoryIndex) => (
+                  <motion.div
+                    key={category.category}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: categoryIndex * 0.1 }}
+                    className="space-y-6"
+                  >
+                    <h3 className="text-xl font-bold text-center text-white">
+                      {category.category}
+                    </h3>
+
+                    {category.subcategories ? (
+                      <div className="space-y-8">
+                        {category.subcategories.map((subcategory, subIndex) => (
+                          <div key={subcategory.name} className="space-y-4">
+                            <h4 className="text-lg font-semibold text-muted-foreground text-center">
+                              {subcategory.name}
+                            </h4>
+                            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 justify-items-center">
+                              {subcategory.items.map((tech, techIndex) => (
+                                <motion.div
+                                  key={tech.name}
+                                  initial={{ opacity: 0, y: 20 }}
+                                  animate={{ opacity: 1, y: 0 }}
+                                  transition={{ delay: (categoryIndex * 0.1) + (subIndex * 0.05) + (techIndex * 0.03) }}
+                                >
+                                  <TechItem tech={tech} showName={true} />
+                                </motion.div>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 justify-items-center">
+                        {category.items?.map((tech, techIndex) => (
+                          <motion.div
+                            key={tech.name}
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: (categoryIndex * 0.1) + (techIndex * 0.03) }}
+                          >
+                            <TechItem tech={tech} showName={true} />
+                          </motion.div>
+                        ))}
+                      </div>
+                    )}
+                  </motion.div>
+                ))}
+              </div>
+
+              <div className="flex justify-center">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={() => setShowAll(false)}
+                  className="h-10 w-10"
+                  title="Back to scrolling view"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                </Button>
+              </div>
+            </>
+          )}
+        </motion.div>
       </div>
     </section>
   );
