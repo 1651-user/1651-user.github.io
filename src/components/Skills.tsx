@@ -2,6 +2,8 @@ import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { Grid3X3, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import Kicker from "@/components/Kicker";
 
 interface TechItem {
   name: string;
@@ -48,10 +50,19 @@ const techCategories: TechCategory[] = [
         name: "Backend",
         items: [
           { name: "Node.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-plain.svg" },
+          { name: "Flask", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" },
           { name: "Firebase", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" },
           { name: "MongoDB", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" },
+          { name: "Supabase", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg" },
           { name: "Git", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
           { name: "GitHub", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
+        ]
+      },
+      {
+        name: "Languages",
+        items: [
+          { name: "Java", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
+          { name: "C", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" },
         ]
       }
     ]
@@ -67,6 +78,15 @@ const techCategories: TechCategory[] = [
     ]
   },
   {
+    category: "Cloud, DevOps & IoT",
+    items: [
+      { name: "Docker", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
+      { name: "AWS", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" },
+      { name: "Linux", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" },
+          { name: "MQTT", logo: "https://cdn.simpleicons.org/mqtt/2f7fd8" },
+    ]
+  },
+  {
     category: "Other",
     items: [
       { name: "Flutter", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" },
@@ -75,6 +95,15 @@ const techCategories: TechCategory[] = [
       { name: "Kali Linux", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kali/kali-original.svg" },
     ]
   }
+];
+
+const technicalInterests = [
+  "Cloud Computing",
+  "Backend Systems",
+  "Distributed Systems",
+  "DevOps",
+  "IoT Platforms",
+  "Algorithms and Theoretical Computer Science",
 ];
 
 const allTechItems: TechItem[] = techCategories.flatMap(category =>
@@ -112,15 +141,15 @@ const Skills = () => {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.8 },
+      transition: { duration: 0.45 },
     },
   };
 
   const duplicatedTechStack = [...allTechItems, ...allTechItems];
 
   return (
-    <section ref={ref} id="skills" className="py-20 bg-background">
-      <div className="page-container">
+    <section ref={ref} id="tech-stack" className="px-[var(--gut)] pb-[var(--sec)]">
+      <div className="mx-auto max-w-6xl">
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -128,9 +157,12 @@ const Skills = () => {
           className="space-y-8"
         >
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
-            <h2 className="text-2xl font-bold text-white">Tech Stack.</h2>
-            <p className="text-muted-foreground max-w-md mx-auto">
-              Technologies and tools I work with to build innovative solutions.
+            <Kicker label="Tools of the trade" />
+            <h2 className="h-display text-center">
+              Things I build <span className="font-serif font-normal italic">with.</span>
+            </h2>
+            <p className="font-serif italic text-lg text-muted-foreground max-w-md mx-auto">
+              Languages, frameworks and platforms I reach for.
             </p>
           </div>
 
@@ -149,7 +181,7 @@ const Skills = () => {
                     x: {
                       repeat: Infinity,
                       repeatType: "loop",
-                      duration: 45,
+                      duration: 28,
                       ease: "linear",
                     },
                   }}
@@ -183,7 +215,7 @@ const Skills = () => {
                     transition={{ delay: categoryIndex * 0.1 }}
                     className="space-y-6"
                   >
-                    <h3 className="text-xl font-bold text-center text-white">
+                    <h3 className="text-xl font-bold text-center">
                       {category.category}
                     </h3>
 
@@ -240,6 +272,17 @@ const Skills = () => {
               </div>
             </>
           )}
+
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-6 border-t border-border/20 max-w-4xl mx-auto">
+            <span className="w-full text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+              Technical Interests
+            </span>
+            {technicalInterests.map((interest) => (
+              <Badge key={interest} variant="secondary" className="px-3 py-1 text-xs">
+                {interest}
+              </Badge>
+            ))}
+          </div>
         </motion.div>
       </div>
     </section>

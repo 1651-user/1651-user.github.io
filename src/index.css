@@ -8,53 +8,63 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 220 20% 97%;
-    --foreground: 210 11.1% 3.53%;
+    color-scheme: light;
 
-    --card: 0 0% 100%;
-    --card-foreground: 210 11.1% 3.53%;
+    /* Warm paper palette (light) */
+    --background: 40 50% 96%;
+    --foreground: 214 50% 15%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 210 11.1% 3.53%;
+    --card: 40 100% 99%;
+    --card-foreground: 214 50% 15%;
 
-    --primary: 194 32% 66%;
-    --primary-foreground: 0 0% 98%;
+    --popover: 40 100% 99%;
+    --popover-foreground: 214 50% 15%;
 
-    --secondary: 220 15% 92%;
-    --secondary-foreground: 0 0% 9%;
+    --primary: 211 67% 51%;
+    --primary-foreground: 40 100% 98%;
 
-    --muted: 220 15% 94%;
-    --muted-foreground: 220 10% 45%;
+    --secondary: 40 40% 93%;
+    --secondary-foreground: 214 40% 20%;
 
-    --accent: 194 32% 66%;
-    --accent-foreground: 0 0% 98%;
+    --muted: 40 30% 92%;
+    --muted-foreground: 214 14% 42%;
+
+    --accent: 11 100% 64%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 220 15% 88%;
-    --input: 220 15% 88%;
-    --ring: 194 32% 66%;
+    --border: 214 30% 86%;
+    --input: 214 30% 86%;
+    --ring: 211 67% 51%;
 
-    --radius: 1rem;
+    --radius: 1.5rem;
 
-    /* Unified brand color - Teal */
-    --brand-color: 142, 177, 194;
-    --brand-color-hex: #8eb1c2;
+    /* Easing */
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* Brand: sky blue */
+    --brand-color: 47, 127, 216;
+    --brand-color-hex: #2f7fd8;
 
     /* Glassmorphism custom properties */
-    --glass-bg: rgba(255, 255, 255, 0.45);
-    --glass-border: rgba(255, 255, 255, 0.3);
-    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+    --glass-bg: rgba(255, 253, 247, 0.72);
+    --glass-border: rgba(19, 35, 58, 0.1);
+    --glass-shadow: 0 30px 70px -32px rgba(19, 35, 58, 0.35), 0 2px 8px rgba(19, 35, 58, 0.06);
     --glass-blur: 24px;
 
-    /* Ambient gradient colors - using brand teal */
-    --gradient-1: 180, 220, 240;
-    --gradient-2: 142, 177, 194;
-    --gradient-3: 200, 230, 255;
-    --gradient-4: 160, 200, 220;
+    /* Ambient gradient colors - sun / coral / sky / lilac */
+    --gradient-1: 255, 210, 63;
+    --gradient-2: 255, 107, 74;
+    --gradient-3: 159, 211, 255;
+    --gradient-4: 183, 162, 255;
 
-    /* Custom spacing */
+    /* Custom spacing (jameschugh.com) */
+    --gut: clamp(16px, 4vw, 48px);
+    --sec: clamp(72px, 14vh, 180px);
+    --edge-x: max(var(--gut), calc((100vw - 76rem) / 2 + var(--gut)));
     --section-sm: 3rem;
     --section-md: 4rem;
     --section-lg: 5rem;
@@ -64,68 +74,71 @@ All colors MUST be HSL.
     --content-lg: 2rem;
     --container-padding: 1.5rem;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 0 0% 5%;
-    --sidebar-primary: 0 0% 5%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 0 0% 93%;
-    --sidebar-accent-foreground: 0 0% 5%;
-    --sidebar-border: 0 0% 85%;
-    --sidebar-ring: 210 100% 50%;
+    --sidebar-background: 40 50% 96%;
+    --sidebar-foreground: 214 50% 15%;
+    --sidebar-primary: 211 67% 51%;
+    --sidebar-primary-foreground: 40 100% 98%;
+    --sidebar-accent: 40 40% 93%;
+    --sidebar-accent-foreground: 214 50% 15%;
+    --sidebar-border: 214 30% 86%;
+    --sidebar-ring: 211 67% 51%;
   }
 
   .dark {
-    --background: 220 15% 8%;
-    --foreground: 0 0% 98%;
+    color-scheme: dark;
 
-    --card: 220 15% 12%;
-    --card-foreground: 0 0% 98%;
+    /* James dark: #1A1A1A / #F5F5F5 */
+    --background: 0 0% 10%;
+    --foreground: 0 0% 96%;
 
-    --popover: 220 15% 12%;
-    --popover-foreground: 0 0% 98%;
+    --card: 0 0% 16%;
+    --card-foreground: 0 0% 96%;
 
-    --primary: 194 35% 75%;
-    --primary-foreground: 0 0% 9%;
+    --popover: 0 0% 16%;
+    --popover-foreground: 0 0% 96%;
 
-    --secondary: 220 15% 18%;
-    --secondary-foreground: 0 0% 98%;
+    --primary: 211 75% 65%;
+    --primary-foreground: 0 0% 10%;
 
-    --muted: 220 15% 18%;
-    --muted-foreground: 220 10% 60%;
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 0 0% 96%;
 
-    --accent: 194 35% 75%;
-    --accent-foreground: 0 0% 98%;
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 75%;
+
+    --accent: 11 100% 70%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 220 15% 20%;
-    --input: 220 15% 20%;
-    --ring: 194 35% 75%;
+    --border: 0 0% 25%;
+    --input: 0 0% 25%;
+    --ring: 211 75% 65%;
 
-    /* Brand teal for dark mode */
-    --brand-color: 160, 200, 220;
-    --brand-color-hex: #a0c8dc;
+    --brand-color: 159, 211, 255;
+    --brand-color-hex: #9fd3ff;
 
     /* Dark mode glassmorphism */
-    --glass-bg: rgba(30, 35, 50, 0.55);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    --glass-bg: rgba(34, 34, 34, 0.66);
+    --glass-border: rgba(240, 240, 240, 0.16);
+    --glass-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.35);
+    --glass-blur: 24px;
 
     /* Dark mode ambient gradient colors */
-    --gradient-1: 142, 177, 194;
-    --gradient-2: 100, 150, 180;
-    --gradient-3: 80, 140, 180;
-    --gradient-4: 120, 160, 180;
+    --gradient-1: 255, 210, 63;
+    --gradient-2: 255, 107, 74;
+    --gradient-3: 159, 211, 255;
+    --gradient-4: 183, 162, 255;
 
-    --sidebar-background: 0 0% 5%;
-    --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 195 100% 60%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 12%;
-    --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 0 0% 15%;
-    --sidebar-ring: 195 100% 60%;
+    --sidebar-background: 0 0% 10%;
+    --sidebar-foreground: 0 0% 96%;
+    --sidebar-primary: 211 75% 65%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 0 0% 20%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 0 0% 25%;
+    --sidebar-ring: 211 75% 65%;
   }
 }
 
@@ -154,54 +167,54 @@ All colors MUST be HSL.
     border: 1px solid var(--glass-border);
     border-radius: var(--radius);
     box-shadow: var(--glass-shadow);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
   }
 
   .glass-card:hover {
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
-    transform: translateY(-2px);
+    box-shadow: 0 36px 80px -34px rgba(19, 35, 58, 0.42), 0 2px 8px rgba(19, 35, 58, 0.07);
+    transform: translateY(-3px);
   }
 
   .dark .glass-card:hover {
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 36px 80px -30px rgba(0, 0, 0, 0.8), 0 2px 8px rgba(0, 0, 0, 0.35);
   }
 
   /* Glassmorphism navbar */
   .glass-navbar {
-    background: rgba(255, 255, 255, 0.35);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+    background: rgba(255, 253, 247, 0.72);
+    backdrop-filter: blur(24px) saturate(1.6);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    border: 1px solid rgba(19, 35, 58, 0.1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 24px 48px -24px rgba(19, 35, 58, 0.45);
   }
 
   .dark .glass-navbar {
-    background: rgba(30, 35, 50, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    background: rgba(17, 28, 46, 0.66);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.8);
   }
 
   /* Hero section special styling */
   .hero-glass {
     background: linear-gradient(135deg,
-        rgba(255, 255, 255, 0.9) 0%,
-        rgba(255, 255, 255, 0.7) 100%);
+        rgba(255, 253, 247, 0.96) 0%,
+        rgba(255, 248, 236, 0.86) 100%);
     backdrop-filter: blur(30px);
     -webkit-backdrop-filter: blur(30px);
-    border: 1px solid rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(19, 35, 58, 0.12);
     box-shadow:
-      0 8px 32px rgba(0, 0, 0, 0.08),
-      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      0 40px 80px -40px rgba(19, 35, 58, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
 
   .dark .hero-glass {
     background: linear-gradient(135deg,
-        rgba(40, 45, 60, 0.9) 0%,
-        rgba(30, 35, 50, 0.75) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+        rgba(23, 37, 59, 0.92) 0%,
+        rgba(14, 24, 40, 0.82) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow:
-      0 8px 32px rgba(0, 0, 0, 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      0 40px 80px -40px rgba(0, 0, 0, 0.9),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
 }
 
@@ -214,12 +227,28 @@ All colors MUST be HSL.
   background: hsl(var(--background));
 }
 
+/* faint dot grid in dark mode (tech texture) */
+.dark .ambient-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 85%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 85%);
+  pointer-events: none;
+}
+
 .ambient-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.5;
+  filter: blur(90px);
+  opacity: 0.4;
   animation: float 20s ease-in-out infinite;
+}
+
+.dark .ambient-orb {
+  opacity: 0.42;
 }
 
 .ambient-orb-1 {
@@ -277,9 +306,416 @@ All colors MUST be HSL.
   }
 }
 
+/* ---------- Brush-stroke word highlights ---------- */
+.hl {
+  position: relative;
+  z-index: 0;
+  white-space: nowrap;
+}
+
+.hl::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.1em -0.14em 0.02em -0.16em;
+  background: var(--b) center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.9s var(--ease);
+}
+
+.hl.on::before {
+  clip-path: inset(0 0 0 0);
+}
+
+.b-sun {
+  --b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M7 33C18 12 58 8 108 9c42 1 78 2 87 14 5 11-4 24-35 27-40 4-100 5-137 1C6 49 1 43 7 33z' fill='%23FFD23F'/%3E%3C/svg%3E");
+}
+
+.b-sky {
+  --b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M5 30C14 11 60 9 104 10c46 1 82 1 90 15 6 12-6 23-38 25-40 3-98 4-134 0C5 48 0 41 5 30z' fill='%239FD3FF'/%3E%3C/svg%3E");
+}
+
+.b-coral {
+  --b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M6 31C16 13 56 7 104 8c46 1 80 0 89 15 5 12-5 25-36 27-42 3-100 5-135 1C5 49 1 42 6 31z' fill='%23FFB4A0'/%3E%3C/svg%3E");
+}
+
+.b-lilac {
+  --b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M6 31C16 13 56 7 104 8c46 1 80 0 89 15 5 12-5 25-36 27-42 3-100 5-135 1C5 49 1 42 6 31z' fill='%23D9CCFF'/%3E%3C/svg%3E");
+}
+
+.b-mint {
+  --b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M7 33C18 12 58 8 108 9c42 1 78 2 87 14 5 11-4 24-35 27-40 4-100 5-137 1C6 49 1 43 7 33z' fill='%23BDEBC0'/%3E%3C/svg%3E");
+}
+
+/* ---------- Section kicker ---------- */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.kicker svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--c, hsl(var(--accent)));
+  animation: kicker-spin 14s linear infinite;
+  flex: none;
+}
+
+@keyframes kicker-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Glass pill (jameschugh.com top-right buttons) ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(12, 12, 14, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  transition: transform 0.35s var(--ease), background 0.35s var(--ease);
+}
+
+.pill:hover {
+  transform: translateY(-2px);
+  background: rgba(12, 12, 14, 0.72);
+}
+
+/* ---------- Red strike through brush word ---------- */
+.hl-strike {
+  position: relative;
+}
+
+.hl-strike::after {
+  content: "";
+  position: absolute;
+  left: -0.06em;
+  right: -0.06em;
+  top: 52%;
+  height: 0.09em;
+  background: var(--coral, #ff6b4a);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.7s var(--ease) 0.35s;
+}
+
+.hl-strike.on::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Word-by-word scroll reveal (jameschugh "tell") ---------- */
+.tell .w {
+  opacity: 0.13;
+  transition: opacity 0.45s var(--ease);
+}
+
+.tell .w.lit {
+  opacity: 1;
+}
+
+/* ---------- Sticky note ---------- */
+.sticky-note {
+  background: var(--note, #ffd23f);
+  color: #13233a;
+  border-radius: 4px;
+  box-shadow: 0 14px 30px -14px rgba(19, 35, 58, 0.45), 0 2px 6px rgba(19, 35, 58, 0.12);
+  transform: rotate(var(--rot, -2deg));
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.sticky-note:hover {
+  transform: rotate(0deg) translateY(-6px) scale(1.03);
+  box-shadow: 0 24px 44px -16px rgba(19, 35, 58, 0.5);
+}
+
+/* ---------- Section heading (Bricolage 800, James style) ---------- */
+.h-display {
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Handwritten note ---------- */
+.hand-note {
+  font-family: "Gaegu", "Comic Sans MS", cursive;
+  font-size: 1.25em;
+  line-height: 1.25;
+}
+
+/* Lively hero accents */
+.text-shimmer {
+  background: linear-gradient(90deg,
+      hsl(var(--foreground)) 0%,
+      hsl(var(--primary)) 40%,
+      hsl(var(--foreground)) 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.hero-glass::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 35%;
+  background: linear-gradient(105deg,
+      transparent,
+      rgba(255, 255, 255, 0.45),
+      transparent);
+  transform: translateX(-180%);
+  animation: sheen 6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dark .hero-glass::after {
+  background: linear-gradient(105deg,
+      transparent,
+      rgba(255, 255, 255, 0.12),
+      transparent);
+}
+
+@keyframes sheen {
+  0%,
+  40% {
+    transform: translateX(-180%);
+  }
+
+  70%,
+  100% {
+    transform: translateX(420%);
+  }
+}
+
+/* Butterflies */
+.butterfly-field {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  overflow: hidden;
+}
+
+.butterfly {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.butterfly-bob {
+  position: relative;
+  animation: bob 3s ease-in-out infinite;
+}
+
+.wing {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+
+.wing-l {
+  right: 50%;
+  transform-origin: right center;
+  animation: flap 0.4s ease-in-out infinite;
+}
+
+.wing-r {
+  left: 50%;
+  transform-origin: left center;
+  animation: flap 0.4s ease-in-out infinite;
+}
+
+.butterfly-body {
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  width: 3px;
+  height: 64%;
+  background: linear-gradient(to bottom, #3b2f4f, #241c33);
+  border-radius: 9999px;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+@keyframes flap {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+
+  50% {
+    transform: scaleX(0.25);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-7deg);
+  }
+
+  50% {
+    transform: translateY(-16px) rotate(7deg);
+  }
+}
+
+@keyframes fly1 {
+  0% {
+    transform: translate(-15vw, 18vh);
+  }
+
+  33% {
+    transform: translate(45vw, 68vh);
+  }
+
+  66% {
+    transform: translate(88vw, 28vh);
+  }
+
+  100% {
+    transform: translate(-15vw, 18vh);
+  }
+}
+
+@keyframes fly2 {
+  0% {
+    transform: translate(95vw, 60vh);
+  }
+
+  33% {
+    transform: translate(55vw, 12vh);
+  }
+
+  66% {
+    transform: translate(8vw, 75vh);
+  }
+
+  100% {
+    transform: translate(95vw, 60vh);
+  }
+}
+
+@keyframes fly3 {
+  0% {
+    transform: translate(12vw, 88vh);
+  }
+
+  33% {
+    transform: translate(70vw, 20vh);
+  }
+
+  66% {
+    transform: translate(35vw, 55vh);
+  }
+
+  100% {
+    transform: translate(12vw, 88vh);
+  }
+}
+
+@keyframes fly4 {
+  0% {
+    transform: translate(80vw, 8vh);
+  }
+
+  33% {
+    transform: translate(20vw, 70vh);
+  }
+
+  66% {
+    transform: translate(60vw, 90vh);
+  }
+
+  100% {
+    transform: translate(80vw, 8vh);
+  }
+}
+
+@keyframes fly5 {
+  0% {
+    transform: translate(50vw, 5vh);
+  }
+
+  33% {
+    transform: translate(5vw, 50vh);
+  }
+
+  66% {
+    transform: translate(78vw, 78vh);
+  }
+
+  100% {
+    transform: translate(50vw, 5vh);
+  }
+}
+
+@keyframes fly6 {
+  0% {
+    transform: translate(90vw, 40vh);
+  }
+
+  33% {
+    transform: translate(30vw, 15vh);
+  }
+
+  66% {
+    transform: translate(50vw, 92vh);
+  }
+
+  100% {
+    transform: translate(90vw, 40vh);
+  }
+}
+
 @layer utilities {
   .text-glow {
     text-shadow: 0 0 40px rgba(var(--gradient-2), 0.3);
+  }
+
+  .text-gradient {
+    background: linear-gradient(90deg,
+        hsl(var(--primary)) 0%,
+        rgb(236, 72, 153) 55%,
+        rgb(99, 102, 241) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .shadow-elegant {
+    box-shadow: 0 10px 30px hsl(var(--primary) / 0.25);
   }
 
   .dark .text-glow {

@@ -1,136 +1,75 @@
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import { Mail, Linkedin, Github, Download, ArrowRight } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Mail, Linkedin, Github } from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const LINKS = [
+  { name: "Email", href: "mailto:sravyaisukapatla@gmail.com", icon: Mail },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/sravya-isukapatla-07776329b", icon: Linkedin },
+  { name: "GitHub", href: "https://github.com/1651-user", icon: Github },
+];
 
 const Contact = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const ref = useRef<HTMLElement>(null);
 
-  const containerVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: [0.25, 0.1, 0.25, 1] },
-    },
-  };
-
-  const iconVariants = {
-    hidden: { opacity: 0, scale: 0.5 },
-    visible: (i: number) => ({
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 0.5,
-        delay: 0.3 + i * 0.1,
-        ease: [0.25, 0.1, 0.25, 1],
-      },
-    }),
-  };
-
-  const contactMethods = [
-    {
-      name: "Email",
-      icon: Mail,
-      href: "mailto:sravyaisukapatla@gmail.com",
-      description: "Send me an email",
-      color: "from-primary/20 to-primary/5",
-    },
-    {
-      name: "LinkedIn",
-      icon: Linkedin,
-      href: "https://www.linkedin.com/in/sravya-isukapatla-07776329b",
-      description: "Connect with me",
-      color: "from-primary/15 to-primary/5",
-    },
-    {
-      name: "GitHub",
-      icon: Github,
-      href: "https://github.com/1651-user",
-      description: "View my code",
-      color: "from-primary/10 to-primary/5",
-    },
-    {
-      name: "Resume",
-      icon: Download,
-      href: "/pdfs/sravya_resume.pdf",
-      description: "Download my resume",
-      color: "from-primary/10 to-primary/5",
-    },
-  ];
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(".foot-line", {
+        y: 60,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out",
+        stagger: 0.12,
+        scrollTrigger: { trigger: ref.current, start: "top 80%" },
+      });
+    }, ref);
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <motion.section
-      ref={ref}
+    <footer
       id="contact"
-      variants={containerVariants}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
-      className="py-20 bg-background"
+      ref={ref}
+      className="relative overflow-hidden border-t border-border bg-card px-[var(--gut)] pb-16 pt-[var(--sec)]"
     >
-      <div className="page-container">
-        <div className="glass-card p-6 md:p-8">
-          <div className="flex flex-col items-center text-center space-y-8">
-            <div className="space-y-3">
-              <h2 className="text-2xl font-bold text-white">Get in Touch.</h2>
-              <p className="text-muted-foreground max-w-md mx-auto">
-                Have a question or want to collaborate? I'd love to hear from you.
-              </p>
-            </div>
+      <div className="relative z-10 mx-auto max-w-5xl text-center">
+        <p className="foot-line kicker mb-8 justify-center">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 1.5l2.7 6.3 6.8.6-5.2 4.5 1.6 6.6L12 16.1l-5.9 3.4 1.6-6.6L2.5 8.4l6.8-.6z" />
+          </svg>
+          Say hello
+        </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 w-full max-w-3xl">
-              {contactMethods.map((method, index) => (
-                <motion.div
-                  key={method.name}
-                  custom={index}
-                  variants={iconVariants}
-                  whileHover={{ y: -4, scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  <a
-                    href={method.href}
-                    target={method.name !== "Email" ? "_blank" : undefined}
-                    rel={method.name !== "Email" ? "noopener noreferrer" : undefined}
-                    className={`group relative flex flex-col items-center gap-3 p-6 rounded-2xl bg-gradient-to-br ${method.color} border border-primary/10 hover:border-primary/30 transition-all duration-300`}
-                  >
-                    <div className="relative">
-                      <div className="absolute inset-0 bg-primary/20 rounded-full blur-xl group-hover:blur-2xl transition-all duration-300"></div>
-                      <div className="relative w-14 h-14 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                        <method.icon className="w-6 h-6 text-primary" />
-                      </div>
-                    </div>
-                    <div className="space-y-1">
-                      <p className="font-semibold text-foreground">{method.name}</p>
-                      <p className="text-xs text-muted-foreground">{method.description}</p>
-                    </div>
-                    <ArrowRight className="absolute top-4 right-4 w-4 h-4 text-primary/0 group-hover:text-primary/60 translate-x-[-4px] group-hover:translate-x-0 transition-all duration-300" />
-                  </a>
-                </motion.div>
-              ))}
-            </div>
+        <h2 className="foot-line h-display mx-auto max-w-3xl text-[clamp(2.5rem,6.5vw,5rem)]">
+          Let&apos;s make something nobody{" "}
+          <span className="font-serif font-normal italic">rage quits.</span>
+        </h2>
 
-            <div className="flex items-center gap-2 pt-4">
-              {[...Array(3)].map((_, i) => (
-                <motion.div
-                  key={i}
-                  className="w-1.5 h-1.5 rounded-full bg-primary/30"
-                  animate={{
-                    scale: [1, 1.3, 1],
-                    opacity: [0.3, 0.7, 0.3],
-                  }}
-                  transition={{
-                    duration: 2,
-                    delay: i * 0.3,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                />
-              ))}
-            </div>
-          </div>
+        <div className="foot-line mt-10 flex flex-wrap justify-center gap-3">
+          {LINKS.map((l) => (
+            <a
+              key={l.name}
+              href={l.href}
+              target={l.name !== "Email" ? "_blank" : undefined}
+              rel={l.name !== "Email" ? "noopener noreferrer" : undefined}
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-6 py-3.5 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:shadow-card-sm"
+            >
+              <l.icon className="h-4 w-4" />
+              {l.name}
+            </a>
+          ))}
         </div>
+
+        <p className="foot-line mt-12 text-sm text-muted-foreground">
+          © 2026 Sravya Isukapatla · Built with React, GSAP & too much chai
+        </p>
       </div>
-    </motion.section>
+
+      {/* soft cloud glow */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-[radial-gradient(ellipse_at_bottom,rgba(159,211,255,0.25),transparent_65%)]" />
+    </footer>
   );
 };
 

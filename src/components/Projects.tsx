@@ -1,105 +1,136 @@
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import { ExternalLink, Github } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import BlurFade from "@/components/magicui/BlurFade";
+import { ProjectCard } from "@/components/ProjectCard";
+import { Github, ExternalLink } from "lucide-react";
+import Kicker from "@/components/Kicker";
+import BrushWord from "@/components/BrushWord";
 
-gsap.registerPlugin(ScrollTrigger);
+const BLUR_FADE_DELAY = 0.025;
 
-const projects = [
+interface Project {
+  title: string;
+  description: string;
+  dates: string;
+  tags: string[];
+  github?: string;
+  demo?: string;
+}
+
+const projects: Project[] = [
+  {
+    title: "ShopLocal - E-commerce Platform",
+    description:
+      "Developed a full-stack e-commerce platform using React and Vite with a Supabase backend. Implemented authentication and server security using bcrypt and Helmet, and optimized frontend performance with interactive GSAP animations.",
+    dates: "2026",
+    tags: ["React", "Vite", "Supabase", "GSAP"],
+    demo: "https://shoplocal-ecommerce.netlify.app/",
+  },
+  {
+    title: "Hackathon - CareConnect",
+    description:
+      "Secured 1st place at the Sustainable Healthcare Hackathon. Built a healthcare platform using React, Node.js, and Flutter with role-based dashboards and MQTT-based IoT monitoring for real-time patient vitals.",
+    dates: "Jan 2026",
+    tags: ["React", "Node.js", "Flutter", "MQTT"],
+    demo: "https://www.linkedin.com/posts/sravya-isukapatla-07776329b_winners-hackathon-careconnect-activity-7422522057453674497-bKta",
+  },
+  {
+    title: "Cloud Deployment Project",
+    description:
+      "Containerized a web application using Docker for portable deployment. Implemented a REST API backend and static frontend architecture with a cloud-ready application structure suitable for AWS infrastructure.",
+    dates: "2026",
+    tags: ["Docker", "AWS", "REST API"],
+  },
   {
     title: "Mobile App Development Intern",
-    description: "Developed a cross-platform mobile application using Flutter and Dart, with Firebase as the backend. Designed to help users stay informed about upcoming events by providing real-time access to schedules, timings, and event details.",
-    tags: ["Flutter", "Dart", "Firebase", "Mobile Dev"],
-    github: "#",
-    demo: "#",
+    description:
+      "Developed a cross-platform mobile application using Flutter and Dart, with Firebase as the backend. Designed to help users stay informed about upcoming events by providing real-time access to schedules, timings, and event details.",
     dates: "May - July 2024",
+    tags: ["Flutter", "Dart", "Firebase", "Mobile Dev"],
   },
   {
     title: "NPTEL Ethical Hacking Certification",
-    description: "Completed advanced coursework demonstrating proficiency in systematic vulnerability assessment and network defense strategies.",
-    tags: ["Ethical Hacking", "Cybersecurity", "Network Security"],
-    github: "#",
-    demo: "#",
+    description:
+      "Completed advanced coursework demonstrating proficiency in systematic vulnerability assessment and network defense strategies.",
     dates: "2024",
+    tags: ["Ethical Hacking", "Cybersecurity", "Network Security"],
+    demo: "https://www.linkedin.com/in/sravya-isukapatla-07776329b/details/certifications/",
   },
   {
     title: "AI/ML for Geodata Analysis (ISRO)",
-    description: "Completed a 5-day online workshop on AI/ML for Geodata Analysis conducted by IIRS, ISRO, gaining practical experience in geo-data processing and satellite imagery analysis.",
-    tags: ["AI/ML", "ISRO", "Geospatial"],
-    github: "#",
-    demo: "#",
+    description:
+      "Completed a 5-day online workshop on AI/ML for Geodata Analysis conducted by IIRS, ISRO, gaining practical experience in geo-data processing and satellite imagery analysis.",
     dates: "2024",
+    tags: ["AI/ML", "ISRO", "Geospatial"],
+    demo: "https://www.linkedin.com/in/sravya-isukapatla-07776329b/details/certifications/1767683827601/single-media-viewer/?profileId=ACoAAEiMfpsBYaIW8uJgk_NaxtfswOMc26v7cnk",
   },
   {
     title: "Drone Security Workshop",
-    description: "Gained hands-on experience in penetration testing of UAS and securing RF/MAVLink communication protocols using Kali Linux.",
-    tags: ["Drone Security", "Kali Linux", "Penetration Testing"],
-    github: "#",
-    demo: "#",
+    description:
+      "Gained hands-on experience in penetration testing of UAS and securing RF/MAVLink communication protocols using Kali Linux.",
     dates: "2024",
+    tags: ["Drone Security", "Kali Linux", "Penetration Testing"],
+    demo: "https://www.linkedin.com/in/sravya-isukapatla-07776329b/details/certifications/1767682796930/single-media-viewer/?profileId=ACoAAEiMfpsBYaIW8uJgk_NaxtfswOMc26v7cnk",
   },
   {
     title: "Game Development Portfolio",
-    description: "Built and deployed functional games (3D puzzle and 2D platformer), showcasing core game logic and physics implementation in Unity C#.",
-    tags: ["Unity", "C#", "Game Development"],
-    github: "#",
-    demo: "#",
+    description:
+      "Built and deployed functional games (3D puzzle and 2D platformer), showcasing core game logic and physics implementation in Unity C#.",
     dates: "2023",
+    tags: ["Unity", "C#", "Game Development"],
   },
   {
     title: "Model United Nations (MUN) Certification",
-    description: "Completed a rigorous 2-day conference at VIT Chennai, sharpening skills in diplomacy, public speaking, and negotiation.",
-    tags: ["MUN", "Diplomacy", "Public Speaking"],
-    github: "#",
-    demo: "#",
+    description:
+      "Completed a rigorous 2-day conference at VIT Chennai, sharpening skills in diplomacy, public speaking, and negotiation.",
     dates: "2023",
+    tags: ["MUN", "Diplomacy", "Public Speaking"],
   },
 ];
 
+const projectLinks = {
+  github: <Github className="size-3" />,
+  demo: <ExternalLink className="size-3" />,
+};
+
+const buildLinks = (project: Project) => {
+  const links: { icon: React.ReactNode; type: string; href: string }[] = [];
+  if (project.github) links.push({ ...projectLinks.github, type: "Code", href: project.github });
+  if (project.demo)
+    links.push({
+      ...projectLinks.demo,
+      type: project.demo.includes("linkedin.com") ? "Post" : "Demo",
+      href: project.demo,
+    });
+  return links;
+};
+
 const Projects = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
   const [projectsExpanded, setProjectsExpanded] = useState(false);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(titleRef.current, {
-        scrollTrigger: {
-          trigger: titleRef.current,
-          start: "top 90%",
-          once: true,
-        },
-        y: 50,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section ref={sectionRef} id="projects" className="py-20 bg-background">
-      <div className="page-container">
-        <div className="glass-card p-6 md:p-8">
+    <section id="projects" className="px-[var(--gut)] pb-[var(--sec)]">
+      <BlurFade delay={BLUR_FADE_DELAY * 24}>
+        <div className="mx-auto max-w-6xl">
           <div className="space-y-6">
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <h2 ref={titleRef} className="text-2xl font-bold text-white">
-                Check out my latest work.
-              </h2>
-              <p className="text-muted-foreground max-w-lg mx-auto">
-                I've worked on a variety of projects, from mobile apps to cybersecurity workshops.
-              </p>
+              <div className="space-y-3">
+                <Kicker label="Selected work" className="justify-center" />
+                <h2 className="h-display text-center">
+                  Check out my <BrushWord tone="coral">latest work.</BrushWord>
+                </h2>
+                <p className="font-serif italic text-lg text-muted-foreground md:text-xl max-w-lg mx-auto">
+                  I&apos;ve worked on a variety of projects, from mobile apps to cybersecurity
+                  workshops and full-stack platforms.
+                </p>
+              </div>
             </div>
 
             <div className="flex justify-center">
               <button
                 onClick={() => setProjectsExpanded(!projectsExpanded)}
-                className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary bg-primary/10 hover:bg-primary/20 border border-primary/20 rounded-full transition-all duration-200 backdrop-blur-sm"
+                className="flex items-center gap-2 px-5 py-2 text-sm font-medium text-primary bg-primary/10 hover:bg-primary/20 border border-primary/20 rounded-full transition-all duration-200 backdrop-blur-sm"
               >
                 {projectsExpanded ? "Hide projects" : "View projects"}
                 <ChevronDown
@@ -108,47 +139,35 @@ const Projects = () => {
               </button>
             </div>
 
-            {projectsExpanded && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {projects.map((project, id) => (
-                  <div
-                    key={project.title}
-                    className="bg-white/30 dark:bg-white/5 backdrop-blur-md border border-white/50 dark:border-white/10 rounded-xl overflow-hidden hover:-translate-y-1 transition-all duration-300"
-                  >
-                    <div className="h-32 bg-gradient-to-br from-background to-muted flex items-center justify-center border-b border-border/50">
-                      <span className="text-4xl text-primary font-mono">&gt;_</span>
-                    </div>
-                    <div className="p-4">
-                      <h3 className="text-base font-semibold text-foreground">{project.title}</h3>
-                      <time className="text-xs text-muted-foreground">{project.dates}</time>
-                      <p className="text-xs text-muted-foreground mt-2 line-clamp-2">{project.description}</p>
-                      <div className="mt-3 flex flex-wrap gap-1">
-                        {project.tags.map((tag) => (
-                          <Badge key={tag} variant="secondary" className="px-2 py-0.5 text-[10px]">
-                            {tag}
-                          </Badge>
-                        ))}
-                      </div>
-                      <div className="mt-4 flex gap-3">
-                        <Button variant="ghost" size="sm" asChild>
-                          <a href={project.github} target="_blank" rel="noopener noreferrer">
-                            <Github className="w-4 h-4 mr-1" /> Code
-                          </a>
-                        </Button>
-                        <Button variant="ghost" size="sm" asChild>
-                          <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                            <ExternalLink className="w-4 h-4 mr-1" /> Demo
-                          </a>
-                        </Button>
-                      </div>
-                    </div>
+            <AnimatePresence>
+              {projectsExpanded && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+                  className="overflow-hidden"
+                >
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    {projects.map((project, id) => (
+                      <BlurFade key={project.title} delay={0.05 + id * 0.05}>
+                        <ProjectCard
+                          href={project.demo || project.github}
+                          title={project.title}
+                          description={project.description}
+                          dates={project.dates}
+                          tags={project.tags}
+                          links={buildLinks(project)}
+                        />
+                      </BlurFade>
+                    ))}
                   </div>
-                ))}
-              </div>
-            )}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
-      </div>
+      </BlurFade>
     </section>
   );
 };

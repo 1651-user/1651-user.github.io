@@ -13,6 +13,21 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: [
+          "Bricolage Grotesque",
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "sans-serif",
+        ],
+        display: ["Anton", "Bricolage Grotesque", "ui-sans-serif", "sans-serif"],
+        serif: ["Instrument Serif", "Georgia", "serif"],
+        hand: ["Gaegu", "Comic Sans MS", "cursive"],
+        script: ["Mrs Saint Delafield", "cursive"],
+        geist: ["Geist", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -60,8 +75,16 @@ export default {
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        md: "calc(var(--radius) - 0.5rem)",
+        sm: "calc(var(--radius) - 0.75rem)",
+        xl: "calc(var(--radius) + 0.25rem)",
+        "2xl": "calc(var(--radius) + 0.5rem)",
+      },
+      boxShadow: {
+        glow: "0 0 24px hsl(var(--primary) / 0.35)",
+        "glow-lg": "0 0 40px hsl(var(--primary) / 0.45)",
+        card: "0 30px 70px -30px rgba(19, 35, 58, 0.35), 0 2px 8px rgba(19, 35, 58, 0.06)",
+        "card-sm": "0 10px 24px -12px rgba(19, 35, 58, 0.3)",
       },
       keyframes: {
         "accordion-down": {

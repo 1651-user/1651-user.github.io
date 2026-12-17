@@ -32,7 +32,7 @@ const App = () => (
             element={
               <div className="relative min-h-screen">
                 <AmbientBackground />
-                <div className="relative z-10 page-container">
+                <div className="relative z-10">
                   <Index />
                 </div>
                 <Navbar />

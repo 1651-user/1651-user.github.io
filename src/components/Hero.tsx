@@ -1,131 +1,157 @@
-import { Button } from "@/components/ui/button";
-import { Download, ArrowDown } from "lucide-react";
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import BrushWord from "@/components/BrushWord";
+import { toggleTheme, isDark } from "@/lib/theme";
+import heroBg from "@/assets/hero-bg.jpg";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const BADGES = [
+  { label: "React · 2026", dot: "#61dafb", pos: "right-[16%] top-[30%]", delay: 1.15 },
+  { label: "Flutter · 2024", dot: "#54c5f8", pos: "right-[8%] top-[52%]", delay: 1.3 },
+  { label: "CareConnect · 1st place", dot: "#ff6b4a", pos: "left-[10%] top-[46%]", delay: 1.45 },
+  { label: "IoT & MQTT", dot: "#ffd23f", pos: "left-[18%] top-[64%]", delay: 1.6 },
+];
 
 const Hero = () => {
-  const heroRef = useRef<HTMLDivElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const subtitle1Ref = useRef<HTMLParagraphElement>(null);
-  const subtitle2Ref = useRef<HTMLParagraphElement>(null);
-  const descRef = useRef<HTMLParagraphElement>(null);
-  const buttonsRef = useRef<HTMLDivElement>(null);
-  const arrowRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const bgRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    setDark(isDark());
+    const onChange = (e: Event) => setDark((e as CustomEvent<{ dark: boolean }>).detail.dark);
+    window.addEventListener("themechange", onChange);
+    return () => window.removeEventListener("themechange", onChange);
+  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-
-      tl.from(titleRef.current, {
-        y: 100,
+      gsap.from(".hero-in", {
+        y: 46,
         opacity: 0,
-        duration: 1,
-        scale: 0.8,
-      })
-        .from([subtitle1Ref.current, subtitle2Ref.current], {
-          x: -50,
-          opacity: 0,
-          duration: 0.8,
-          stagger: 0.2,
-        }, "-=0.5")
-        .from(descRef.current, {
-          y: 30,
-          opacity: 0,
-          duration: 0.8,
-        }, "-=0.4")
-        .from(buttonsRef.current?.children || [], {
-          y: 30,
-          opacity: 0,
-          duration: 0.6,
-          stagger: 0.15,
-        }, "-=0.3")
-        .from(arrowRef.current, {
-          y: -20,
-          opacity: 0,
-          duration: 0.6,
-        }, "-=0.3");
-
-      gsap.to(arrowRef.current, {
-        y: 10,
-        duration: 1.5,
-        repeat: -1,
-        yoyo: true,
-        ease: "power1.inOut",
+        duration: 0.9,
+        ease: "power3.out",
+        stagger: 0.12,
+        delay: 0.15,
       });
-    }, heroRef);
+
+      gsap.to(bgRef.current, {
+        yPercent: 18,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
+      gsap.to(contentRef.current, {
+        y: -110,
+        opacity: 0,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "55% top",
+          scrub: true,
+        },
+      });
+
+      gsap.to(".hero-badge", {
+        y: -40,
+        opacity: 0,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "40% top",
+          scrub: true,
+        },
+      });
+    }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
-  const scrollToProjects = () => {
-    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const scrollTo = (id: string) => () =>
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
   return (
-    <section ref={heroRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 z-0" />
+    <section id="hero" ref={sectionRef} className="relative min-h-[100svh] overflow-hidden bg-[#0b1220]">
+      {/* Full-bleed art with parallax */}
+      <div ref={bgRef} className="absolute inset-0 z-0 h-[118%]">
+        <img
+          src={heroBg}
+          alt=""
+          className="h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(4,8,16,0.5),rgba(4,8,16,0.08)_42%,rgba(4,8,16,0.62))]" />
+      </div>
 
-      <div className="relative z-10 page-container">
-        <div className="glass-card hero-glass overflow-hidden">
-          <div className="w-full py-8 md:py-12">
-            <div className="flex flex-col items-center text-center space-y-8">
-              <div className="relative">
-                <div className="absolute -inset-1 bg-primary/20 rounded-full blur-md"></div>
-                <div className="relative size-28 md:size-32 border-2 border-white/60 shadow-2xl rounded-full overflow-hidden bg-card">
-                  <img
-                    src="/assets/portfolio-hero.jpg.jpeg"
-                    alt="Sravya Isukapatla"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </div>
-
-              <div className="space-y-4 max-w-3xl">
-                <h1 ref={titleRef} className="text-5xl md:text-6xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-foreground via-foreground to-foreground/60">
-                  Hi, I'm <span className="text-primary">Sravya.</span>
-                </h1>
-                <p className="text-sm md:text-base text-muted-foreground/70 font-light tracking-wide">
-                  Sravya Isukapatla
-                </p>
-              </div>
-
-              <p ref={descRef} className="max-w-xl text-lg md:text-xl text-muted-foreground leading-relaxed font-light">
-                Crafting beautiful, user-centric interfaces with modern web technologies
-              </p>
-
-              <div ref={buttonsRef} className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button
-                  variant="hero"
-                  size="lg"
-                  onClick={scrollToProjects}
-                >
-                  View My Work
-                </Button>
-                <Button
-                  variant="secondary"
-                  size="lg"
-                  onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                >
-                  Get In Touch
-                </Button>
-                <Button
-                  variant="outline"
-                  size="lg"
-                  asChild
-                >
-                  <a href="/pdfs/sravya_resume.pdf" target="_blank" rel="noopener noreferrer">
-                    <Download className="w-4 h-4 mr-2" />
-                    Download Resume
-                  </a>
-                </Button>
-              </div>
-            </div>
-          </div>
+      {/* Top bar */}
+      <div className="relative z-20 flex items-start justify-between px-[var(--gut)] pt-6">
+        <p className="hero-in text-lg font-semibold text-white drop-shadow md:text-xl">
+          👋 hey, I&apos;m Sravya
+        </p>
+        <div className="hero-in flex items-center gap-2">
+          <span className="pill">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+            </span>
+            Open to work
+          </span>
+          <button className="pill" onClick={toggleTheme}>
+            {dark ? "🌙 Night" : "☀ Day"}
+          </button>
         </div>
       </div>
 
-      <div ref={arrowRef} className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
-        <ArrowDown className="w-6 h-6 text-primary-foreground" />
+      {/* Floating place-badges (jameschugh.com style) */}
+      {BADGES.map((b) => (
+        <span
+          key={b.label}
+          className={`hero-badge hero-in absolute z-10 hidden items-center gap-2 rounded-full border border-white/20 bg-black/45 px-3.5 py-1.5 text-[13px] font-semibold text-white backdrop-blur-md md:inline-flex ${b.pos}`}
+          style={{ animationDelay: `${b.delay}s` }}
+        >
+          <span className="h-2.5 w-2.5 rounded-full" style={{ background: b.dot }} />
+          {b.label}
+        </span>
+      ))}
+
+      {/* Headline */}
+      <div
+        ref={contentRef}
+        className="relative z-20 flex min-h-[calc(100svh-160px)] flex-col justify-center px-[var(--gut)] pb-24"
+      >
+        <h1 className="hero-in max-w-[13ch] text-[clamp(2.75rem,7.5vw,6.5rem)] font-extrabold leading-[0.98] tracking-tight text-white drop-shadow-[0_4px_30px_rgba(0,0,0,0.45)]">
+          Developing so nothing{" "}
+          <BrushWord tone="sun" className="hl-strike font-serif italic font-normal">
+            rage quits.
+          </BrushWord>
+        </h1>
+        <p className="hero-in mt-6 max-w-xl text-lg font-medium text-white/85 drop-shadow md:text-2xl">
+          Full-stack developer. IoT tinkerer who Googled her way here.
+        </p>
+        <div className="hero-in mt-8 flex flex-wrap gap-3">
+          <button className="pill !bg-white !text-[#13233A] hover:!bg-white/90" onClick={scrollTo("projects")}>
+            See the work ↗
+          </button>
+          <button className="pill" onClick={scrollTo("contact")}>
+            Say hi
+          </button>
+        </div>
+      </div>
+
+      {/* Scroll cue */}
+      <div className="absolute inset-x-0 bottom-24 z-20 flex justify-center">
+        <span className="hero-in pill !bg-black/40 text-white/90">
+          <span className="inline-block animate-bounce">↓</span> scroll to fly in
+        </span>
       </div>
     </section>
   );
