@@ -1,4 +1,4 @@
-import Hero from "@/components/Hero";
+import Hero3D from "@/components/Hero3D";
 import Story from "@/components/Story";
 import { HomeGraph } from "@/components/HomeGraph";
 import Stats from "@/components/Stats";
@@ -13,7 +13,7 @@ import Contact from "@/components/Contact";
 const Index = () => {
   return (
     <main className="flex min-h-[100dvh] flex-col">
-      <Hero />
+      <Hero3D />
       <Story />
       <HomeGraph />
       <Stats />

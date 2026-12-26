@@ -87,7 +87,9 @@ export function HomeGraph() {
   const svgRef = useRef<SVGSVGElement>(null);
   const simulationRef = useRef<d3.Simulation<GraphNode, GraphLink> | null>(null);
   const [hoveredNode, setHoveredNode] = useState<GraphNode | null>(null);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(
+    typeof window !== "undefined" ? window.innerWidth >= 768 : false
+  );
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
   const [dimensions, setDimensions] = useState({ width: 800, height: 500 });
   const [expandedCategories, setExpandedCategories] = useState<Set<string>>(
@@ -437,7 +439,7 @@ export function HomeGraph() {
       
       <div
         className={`absolute left-0 top-0 bottom-0 z-20 transition-all duration-300 ease-in-out ${
-          sidebarOpen ? "w-48 opacity-100" : "w-0 opacity-0 pointer-events-none"
+          sidebarOpen ? "w-40 md:w-48 opacity-100" : "w-0 opacity-0 pointer-events-none"
         }`}
       >
         <div className="h-full bg-background/90 backdrop-blur-sm border-r border-border/50 overflow-hidden">
@@ -503,7 +505,7 @@ export function HomeGraph() {
       <svg
         ref={svgRef}
         className={`w-full relative z-10 transition-all duration-300 ${
-          sidebarOpen ? "pl-48" : ""
+          sidebarOpen ? "md:pl-48" : ""
         }`}
         style={{ minHeight: "300px" }}
       />

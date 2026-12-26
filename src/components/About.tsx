@@ -5,14 +5,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const NOTES = [
-  { text: "Chai over coffee, always ☕", note: "#FFD23F", rot: "-3deg" },
-  { text: "Debugged MQTT at 2am. Regretted nothing.", note: "#9FD3FF", rot: "2deg" },
-  { text: "CTF player on weekends 🛡️", note: "#FFB4A0", rot: "-2deg" },
-  { text: "Flutter + Firebase tinkerer", note: "#BDEBC0", rot: "3deg" },
-  { text: "1st place, Sustainable Healthcare Hackathon", note: "#D9CCFF", rot: "-1.5deg" },
-  { text: "Will refactor your legacy code (probably)", note: "#FFD23F", rot: "2.5deg" },
-  { text: "Believes sensors deserve better dashboards", note: "#9FD3FF", rot: "-2.5deg" },
-  { text: "Theoretical CS nerd, unashamed", note: "#FFB4A0", rot: "1.5deg" },
+  { text: "Can spend hours lost in a fictional universe.", note: "#9FD3FF", rot: "-3deg" },
+  { text: "My dance floor is wherever the music is.", note: "#FFB4A0", rot: "2deg" },
+  { text: "Has 37 tabs open and needs all of them.", note: "#FFD23F", rot: "-2deg" },
+  { text: "Somehow always ends up figuring it out.", note: "#BDEBC0", rot: "3deg" },
+  { text: "Can spend hours fixing something that worked yesterday.", note: "#D9CCFF", rot: "-1.5deg" },
+  { text: "Curious about everything, committed to too many things.", note: "#FFD23F", rot: "2.5deg" },
 ];
 
 const About = () => {

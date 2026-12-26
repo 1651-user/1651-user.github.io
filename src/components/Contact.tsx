@@ -63,7 +63,7 @@ const Contact = () => {
         </div>
 
         <p className="foot-line mt-12 text-sm text-muted-foreground">
-          © 2026 Sravya Isukapatla · Built with React, GSAP & too much chai
+          © 2026 Sravya Isukapatla
         </p>
       </div>
 
